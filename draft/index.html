@@ -174,17 +174,34 @@ textarea{font-size:14px;line-height:1.45;resize:vertical}
 .watch .host{display:none!important}
 .watch .slot,.watch .pr{pointer-events:none;cursor:default}
 .watch .entry{grid-template-columns:minmax(0,1fr)}
-.wheelmd{width:min(520px,100%)}
-.wwrap{position:relative;width:min(340px,80vw,52vh);aspect-ratio:1;margin:12px auto 6px}
-#wheel{width:100%;height:100%;filter:drop-shadow(0 10px 24px rgba(0,0,0,.7))}
-#wheel .rot{transform-origin:0 0}
-#wheel text{font:400 12px var(--fd);fill:#fff;paint-order:stroke;stroke:rgba(0,0,0,.45);stroke-width:2px}
-.ptr{position:absolute;left:50%;top:-6px;width:0;height:0;margin-left:-14px;border:14px solid transparent;border-top:26px solid var(--gold);filter:drop-shadow(0 3px 4px #000);z-index:2}
-.wres{min-height:30px;margin:6px 0 0;font:400 22px/1.2 var(--fd);color:var(--gold)}
-.word{list-style:none;margin:8px auto 0;padding:0;display:grid;gap:4px;max-width:320px;text-align:left}
-.word li{display:flex;gap:10px;align-items:center;padding:6px 10px;border-radius:3px;background:var(--char2);font:600 16px "Rubik",var(--fb)}
-.word li b{font:700 13px var(--fm);color:var(--gold);width:64px}
-.word li.tbd{color:#5c4b4c}
+.wheelmd{width:min(1180px,97vw);max-height:96vh}
+.rbody{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:16px;align-items:start;margin-top:8px}
+#rSvg{width:100%;height:auto;display:block;overflow:visible;background:radial-gradient(ellipse at 50% 40%,#1c1415,#0d0a0b);border:1px solid #3a2c2d;border-radius:6px}
+#rSvg .rl{font:400 15px var(--fd);fill:#e8b64a;letter-spacing:.08em}
+#rSvg .mn{font:700 15px "Rubik",var(--fb);fill:#fff;paint-order:stroke;stroke:#000;stroke-width:3px}
+.wres{min-height:40px;margin:2px 0 8px;font:400 32px/1.2 var(--fd);color:var(--gold);text-align:center}
+.word{list-style:none;margin:0;padding:0;display:grid;gap:6px;text-align:left}
+.word li{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:4px;background:var(--char2);font:600 17px "Rubik",var(--fb);transition:background .3s}
+.word li i{width:14px;height:14px;border-radius:50%;background:var(--mc);flex:none;box-shadow:inset -3px -3px 4px rgba(0,0,0,.35)}
+.word li b{font:700 12px var(--fm);color:var(--gold);width:58px;flex:none}
+.word li span{margin-left:auto;font:600 12px var(--fm);color:var(--gold)}
+.word li.tbd{color:#cbbcbd}
+@media (max-width:800px){.rbody{grid-template-columns:1fr}}
+#rSvg{background:radial-gradient(ellipse at 50% 30%,#1a2433,#0b1018)!important}
+#rSvg .hz circle{fill:#fff;stroke-width:3}
+#rSvg .hz text{font:700 20px var(--fb)}
+#rSvg .hz-boost circle{stroke:#3fbf6a}#rSvg .hz-boost text{fill:#3fbf6a}
+#rSvg .hz-snow circle{stroke:#8fd0ff}#rSvg .hz-snow text{fill:#8fd0ff}
+#rSvg .hz-bumper circle{stroke:#f2c14e}#rSvg .hz-bumper text{fill:#f2c14e}
+#rSvg .hz-grinch circle{stroke:#7bd13a}#rSvg .hz-grinch text{fill:#7bd13a}
+#rSvg .pop{font:400 17px var(--fd);paint-order:stroke;stroke:#000;stroke-width:4px;fill:#fff}
+#rSvg .pop.boost{fill:#5fe08a}#rSvg .pop.snow{fill:#9fdcff}#rSvg .pop.bumper{fill:#f2c14e}#rSvg .pop.grinch{fill:#8ee04a}
+#rSvg .cd{font:400 140px var(--fd);fill:#f2c14e;paint-order:stroke;stroke:#000;stroke-width:8px}
+.wheelmd{position:relative;overflow:hidden}
+.cf{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:cf linear forwards;pointer-events:none;z-index:5}
+@keyframes cf{to{top:105%;transform:translateX(40px) rotate(720deg)}}
+.snow-fx{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(2px 2px at 120px 80px,#fff,transparent),radial-gradient(1.5px 1.5px at 200px 150px,#fff,transparent),radial-gradient(2px 2px at 300px 40px,#fff,transparent);background-size:320px 200px;opacity:.35;animation:snowfx 9s linear infinite}
+@keyframes snowfx{to{background-position:60px 200px,30px 200px,-40px 200px,20px 200px}}
 .watch .wheelmd .host{display:none!important}
 .slot.cap.nocap .nm{color:#6e6061;font-family:var(--fb);font-style:italic;font-weight:500;font-size:14px}
 </style>
@@ -211,7 +228,7 @@ textarea{font-size:14px;line-height:1.45;resize:vertical}
       <div><b id="sPick">1</b><span id="sOf">of 45</span></div>
       <div class="bt host"><button type="button" id="undo">Undo</button></div>
       <div class="bt"><button type="button" id="copy">Copy</button></div>
-      <div class="bt host"><button type="button" id="wheelB">Wheel</button></div>
+      <div class="bt host"><button type="button" id="wheelB">Race</button></div>
       <div class="bt host"><button type="button" id="setB">Setup</button></div>
     </div>
   </header>
@@ -242,11 +259,10 @@ textarea{font-size:14px;line-height:1.45;resize:vertical}
 </div>
 <div class="ov" id="wOv" hidden>
   <div class="md wheelmd" role="dialog" aria-modal="true" aria-labelledby="wT" style="--tc:#e8b64a">
-    <h3 id="wT">Spin for pick order</h3>
-    <div class="wwrap"><div class="ptr" aria-hidden="true"></div><svg id="wheel" viewBox="-110 -110 220 220" aria-hidden="true"></svg></div>
+    <h3 id="wT">Marble race for pick order</h3>
     <p class="wres" id="wRes" aria-live="polite"></p>
-    <ol class="word" id="wOrd"></ol>
-    <div class="row host"><button class="btn blood" type="button" id="wSpin">Spin</button><button class="btn" type="button" id="wApply" hidden>Use this order</button><button class="btn" type="button" id="wRestart">Start over</button><button class="btn" type="button" id="wClose">Close</button></div>
+    <div class="rbody"><div style="position:relative"><div class="snow-fx"></div><svg id="rSvg" viewBox="0 0 1000 560" aria-hidden="true"></svg></div><ol class="word" id="wOrd"></ol></div>
+    <div class="row host"><button class="btn blood" type="button" id="wSpin">Start race</button><button class="btn" type="button" id="wApply" hidden>Use this order</button><button class="btn" type="button" id="wRestart">Start over</button><button class="btn" type="button" id="wClose">Close</button></div>
   </div>
 </div>
 <div class="toast" id="toast" hidden></div>
@@ -356,7 +372,7 @@ function render(){
     return `<div class="col${cls}" style="--tc:${COLORS[t]};--m:${m}">
     <div class="ch"><div class="nm">${stockingSVG(t)}<b>${esc(tm.n)}</b><span class="ct">${got}/${cnt[t]}</span></div>
     <div class="tot">${MEGA.map((x,i)=>`<span>${img(i)}${sums[i]}</span>`).join("")}</div></div>
-    <div class="list"><div class="slot cap${tm.cap?"":" nocap"}"><span class="no">C</span><span class="nm">${tm.cap?esc(tm.cap):"Spin the wheel"}</span>${cp&&cp[1]?`<span class="al">ALT</span>`:""}</div>`+
+    <div class="list"><div class="slot cap${tm.cap?"":" nocap"}"><span class="no">C</span><span class="nm">${tm.cap?esc(tm.cap):"Race for order"}</span>${cp&&cp[1]?`<span class="al">ALT</span>`:""}</div>`+
     mine.map(([r])=>{const no=pickNum(r,t),nm=S.picks[k(r,t)],isC=c&&c[0]===r&&c[1]===t,p=pinfo(nm||""),f=(no-1)%S.nT===0,fc=f?" first":"",fb="";
       return nm?`<button type="button" class="slot full${fc}${fresh===k(r,t)?" fresh":""}" data-r="${r}" data-t="${t}" aria-label="Pick ${no}: ${esc(nm)}. Change or remove"><span class="no">${no}</span><span class="nm">${esc(nm)}</span>${p&&p[1]?`<span class="al">ALT</span>`:""}${fb}</button>`
       :`<button type="button" class="slot${fc}${isC?" cur":""}" data-r="${r}" data-t="${t}" aria-label="Pick ${no}, empty${isC?", on the clock":""}"><span class="no">${no}</span><span class="nm">${isC?"On the clock":""}</span>${fb}</button>`}).join("")+`</div></div>`}).join("");
@@ -474,58 +490,135 @@ $("tReset").onclick=()=>mode!=="watch"&&resetTimer(running);
 $("oSecs").onchange=e=>{S.secs=Math.max(10,Math.min(600,+e.target.value||60));e.target.value=S.secs;save();resetTimer(false)};
 document.addEventListener("keydown",e=>{if(mode!=="watch"&&e.code==="Space"&&!/INPUT|TEXTAREA|SELECT|BUTTON/.test(document.activeElement.tagName)&&$("setOv").hidden){e.preventDefault();$("tPlay").click()}});
 
-/* wheel spin for pick order */
-const WCOL=["#c4121c","#2f8f4e","#c99a2e","#2f6fb0","#8e3fb0","#d0602a"];
+/* marble race for pick order: one 25s race, finishing order = pick order.
+   The host draws a random seed; every screen replays the identical race from it. */
+const WCOL=["#e23b3b","#3fbf6a","#f2c14e","#4f8fe8","#b061d8","#ef7a32"];
 const ORD=["1st pick","2nd pick","3rd pick","4th pick","5th pick","6th pick"];
-let wSeqShown=0,wTimer=null;
+const RACE_S=25,CD_MS=3000;
+const HZ=[{f:.12,t:"boost"},{f:.29,t:"snow"},{f:.37,t:"bumper"},{f:.47,t:"boost"},{f:.58,t:"grinch"},{f:.66,t:"snow"},{f:.81,t:"bumper"},{f:.9,t:"boost"}];
+const HZTXT={boost:"BOOST!",snow:"STUCK!",bumper:"BONK!",grinch:"GRINCHED!"};
+const HZICON={boost:"»",snow:"❄",bumper:"●",grinch:"☠"};
+let wSeqShown=0,raceRAF=0,raceSim=null,raceDoneT=null,raceFx={cd:-1,conf:false,seq:-1};
 const caps0=()=>(S.caps||[]).slice(0,S.nT).filter(Boolean);
-function wState(){return S.wheel||{seq:0,pool:caps0(),order:[],spin:null,open:false}}
-function drawWheel(names,rot,anim){
-  const n=Math.max(1,names.length),a=360/n;
-  const sl=names.map((nm,i)=>{const a0=(i*a-90)*Math.PI/180,a1=((i+1)*a-90)*Math.PI/180,large=a>180?1:0;
-    const path=n===1?`<circle r="100" fill="${WCOL[i%6]}"/>`:`<path d="M0 0 L${100*Math.cos(a0)} ${100*Math.sin(a0)} A100 100 0 ${large} 1 ${100*Math.cos(a1)} ${100*Math.sin(a1)} Z" fill="${WCOL[i%6]}" stroke="#0a0708" stroke-width="2"/>`;
-    const mid=(i+.5)*a;
-    return path+`<g transform="rotate(${mid})"><text x="0" y="-58" text-anchor="middle" transform="rotate(-90 0 -58)" dominant-baseline="middle">${esc(nm.length>14?nm.slice(0,13)+"…":nm)}</text></g>`}).join("");
-  $("wheel").innerHTML=`<circle r="106" fill="#1d1617" stroke="#e8b64a" stroke-width="3"/><g class="rot" id="wRot" style="transform:rotate(${anim?0:rot}deg)">${sl}</g><circle r="14" fill="#f2ead8" stroke="#e8b64a" stroke-width="3"/>`;
-  if(anim){const g=$("wRot");requestAnimationFrame(()=>requestAnimationFrame(()=>{g.style.transition="transform 5s cubic-bezier(.12,.8,.18,1)";g.style.transform=`rotate(${rot}deg)`}))}
+function wState(){return S.wheel||{seq:0,order:[],race:null,open:false}}
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const TRACK="M60 70 C300 40 600 110 900 70 C990 60 990 190 900 190 C650 190 420 150 120 200 C20 215 20 330 120 330 C380 330 620 280 880 330 C990 350 990 460 880 470 C640 490 360 450 80 500";
+let trackLen=0,trackPts=null;
+function trackPrep(){
+  if(trackPts)return;const NS="http://www.w3.org/2000/svg",p=document.createElementNS(NS,"path"),s=document.createElementNS(NS,"svg");p.setAttribute("d",TRACK);
+  s.style.cssText="position:absolute;width:0;height:0";s.appendChild(p);document.body.appendChild(s);
+  trackLen=p.getTotalLength();trackPts=[];for(let i=0;i<=600;i++){const q=p.getPointAtLength(trackLen*i/600);trackPts.push([q.x,q.y])}s.remove();
 }
-function wheelRot(sp){const n=sp.names.length,a=360/n;return 360*6-((sp.winner+.5)*a)+sp.jit*a}
-function renderWheelUI(animate){
-  const W=wState(),done=W.order.length>=caps0().length&&caps0().length>0&&(!W.spin||Date.now()-W.spin.at>5000);
-  const landed=!W.spin||Date.now()-W.spin.at>5000,shown=landed?W.order.length:W.spin.slot;
-  $("wOrd").innerHTML=caps0().map((x,i)=>`<li class="${i<shown?"":"tbd"}"><b>${ORD[i]}</b>${i<shown?`${esc(W.order[i])} → Team ${i+1}`:"?"}</li>`).join("");
-  const sp=W.spin;
-  if(sp){
-    const elapsed=Date.now()-sp.at,anim=animate&&elapsed<4800&&!matchMedia("(prefers-reduced-motion: reduce)").matches;
-    drawWheel(sp.names,wheelRot(sp),anim);
-    clearTimeout(wTimer);$("wRes").textContent=anim?"Spinning…":`${sp.names[sp.winner]} gets ${ORD[sp.slot]}!`;
-    if(anim)wTimer=setTimeout(()=>{renderWheelUI(false);jingle()},5100-Math.max(0,elapsed));
-  }else{drawWheel(W.pool.length?W.pool:caps0(),0,false);$("wRes").textContent=""}
-  $("wSpin").hidden=done;$("wApply").hidden=true;
+function trackAt(f,off){
+  f=Math.max(0,Math.min(1,f));const x=f*600,i=Math.min(599,x|0),u=x-i,a=trackPts[i],b=trackPts[i+1];
+  const px=a[0]+(b[0]-a[0])*u,py=a[1]+(b[1]-a[1])*u,dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;
+  return[px-dy/l*off,py+dx/l*off];
 }
-function openWheel(){if(mode==="watch")return;const W=wState();if(!S.wheel)S.wheel=W;S.wheel.open=true;save();$("wOv").hidden=false;renderWheelUI(false)}
-function closeWheel(){$("wOv").hidden=true;if(mode!=="watch"&&S.wheel){S.wheel.open=false;save()}}
+function simulate(seed,n){ // only + - * / and the seeded generator, so every browser replays the same race
+  const R=rng(seed),dt=1/30,pos=[],fin=[],sp=[],tgt=[],nxt=[],hz=[],ev=[],p=[];
+  for(let i=0;i<n;i++){pos.push([0]);fin.push(0);sp.push(.8+R()*.3);tgt.push(1);nxt.push(0);hz.push(0);p.push(0)}
+  let t=0,done=0,frames=0;
+  while(done<n&&frames<5000){
+    frames++;t+=dt;
+    let lead=-1,lastp=2;for(let i=0;i<n;i++)if(!fin[i]){if(p[i]>lead)lead=p[i];if(p[i]<lastp)lastp=p[i]}
+    for(let i=0;i<n;i++){
+      if(fin[i]){pos[i].push(1);continue}
+      if(t>=nxt[i]){tgt[i]=.75+R()*.55;nxt[i]=t+.5+R()*1.3}
+      let g=tgt[i];if(n>1&&p[i]===lead)g*=.94;else if(p[i]===lastp)g*=1.07; // keep the pack close
+      sp[i]+=(g-sp[i])*.07;
+      p[i]+=sp[i]*dt/RACE_S;
+      while(hz[i]<HZ.length&&p[i]>=HZ[hz[i]].f){
+        const h=HZ[hz[i]],r=R();hz[i]++;
+        if(h.t==="boost"&&r<.7){sp[i]=2.3;tgt[i]=1.5;nxt[i]=t+1;ev.push({i,t,k:"boost"})}
+        else if(h.t==="snow"&&r<.45){sp[i]=0;tgt[i]=.05;nxt[i]=t+.7+R()*1.1;ev.push({i,t,k:"snow"})}
+        else if(h.t==="bumper"&&r<.5){p[i]-=.012;sp[i]=.2;ev.push({i,t,k:"bumper"})}
+        else if(h.t==="grinch"&&r<.35){sp[i]=.15;tgt[i]=.3;nxt[i]=t+1.4;ev.push({i,t,k:"grinch"})}
+      }
+      if(p[i]>=1){fin[i]=t-(p[i]-1)*RACE_S/Math.max(sp[i],.01);p[i]=1;done++} // exact crossing time, so no ties
+      pos[i].push(p[i]);
+    }
+  }
+  const order=[...Array(n).keys()].sort((a,b)=>fin[a]-fin[b]),k=RACE_S/fin[order[0]];
+  return{pos,dt:dt*k,fin:fin.map(f=>f*k),order,ev:ev.map(e=>({i:e.i,t:e.t*k,k:e.k}))};
+}
+function simAt(i,el){const a=raceSim.pos[i],fi=Math.max(0,el)/raceSim.dt,j=Math.min(a.length-2,fi|0),u=Math.min(1,fi-j);return a[j]+(a[j+1]-a[j])*u}
+function leaderAt(el,n){let b=0;for(let i=1;i<n;i++)if(simAt(i,el)>simAt(b,el))b=i;return b}
+function raceView(){
+  trackPrep();
+  const W=wState(),rc=W.race,names=rc?rc.names:caps0(),flag=trackAt(1,0),st=trackAt(0,0),R=rng(7);
+  let deco="";
+  for(let k=0;k<26;k++){const x=30+R()*940,y=20+R()*520;let ok=true;for(let j=0;j<=600;j+=6){const q=trackPts[j];if(Math.hypot(q[0]-x,q[1]-y)<48){ok=false;break}}if(!ok)continue;
+    const s=.7+R()*.6;deco+=R()<.7?`<g transform="translate(${x|0},${y|0}) scale(${s.toFixed(2)})"><path d="M0 -26 L13 -4 H7 L17 12 H-17 L-7 -4 H-13Z" fill="#1f6b3a" stroke="#0f3d20" stroke-width="1.5"/><rect x="-3" y="12" width="6" height="7" fill="#5a3a22"/><circle cx="0" cy="-27" r="3" fill="#f2c14e"/><circle cx="-6" cy="2" r="2" fill="#e23b3b"/><circle cx="6" cy="-8" r="2" fill="#4f8fe8"/></g>`
+    :`<g transform="translate(${x|0},${y|0}) scale(${s.toFixed(2)})"><rect x="-11" y="-9" width="22" height="18" rx="2" fill="${["#e23b3b","#3fbf6a","#4f8fe8"][k%3]}"/><rect x="-2" y="-9" width="4" height="18" fill="#f2c14e"/><rect x="-11" y="-2" width="22" height="4" fill="#f2c14e"/></g>`}
+  const hz=HZ.map(h=>{const pt=trackAt(h.f,0);return `<g class="hz hz-${h.t}" transform="translate(${pt[0].toFixed(1)},${pt[1].toFixed(1)})"><circle r="19"/><text y="6" text-anchor="middle">${HZICON[h.t]}</text></g>`}).join("");
+  $("rSvg").innerHTML=`<defs><pattern id="chk" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#fff"/><rect width="3" height="3" fill="#111"/><rect x="3" y="3" width="3" height="3" fill="#111"/></pattern><radialGradient id="shine" cx=".35" cy=".3" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>`+deco+
+    `<path d="${TRACK}" fill="none" stroke="#f4f1ea" stroke-width="64" stroke-linecap="round"/><path d="${TRACK}" fill="none" stroke="#d42a2a" stroke-width="64" stroke-linecap="round" stroke-dasharray="16 16"/><path d="${TRACK}" fill="none" stroke="#e9eef5" stroke-width="54" stroke-linecap="round"/><path d="${TRACK}" fill="none" stroke="#c9d6e6" stroke-width="1.5" stroke-dasharray="10 14"/>`+hz+
+    `<text x="${st[0]-14}" y="${st[1]-38}" class="rl">START</text><g transform="translate(${flag[0]},${flag[1]})"><rect x="-6" y="-30" width="12" height="60" fill="url(#chk)"/></g><text x="${flag[0]+18}" y="${flag[1]+6}" class="rl">FINISH</text>`+
+    names.map((nm,i)=>`<g id="tr${i}" opacity=".5">${[1,2,3,4].map(k=>`<circle r="${12-k*2}" fill="${WCOL[i%6]}" opacity="${(.5-k*.1).toFixed(2)}"/>`).join("")}</g>`).join("")+
+    names.map((nm,i)=>`<g class="mb" id="mb${i}"><g class="ball"><circle r="13" fill="${WCOL[i%6]}" stroke="#0a0708" stroke-width="2"/><path d="M-9 -4 Q0 4 9 -4" stroke="rgba(255,255,255,.55)" stroke-width="2.5" fill="none"/><circle r="13" fill="url(#shine)"/></g><text y="${i%2?36:-20}" text-anchor="middle" class="mn">${esc(nm.length>14?nm.slice(0,13)+"…":nm)}</text><text y="${i%2?-22:40}" text-anchor="middle" class="pop" id="pop${i}"></text></g>`).join("")+
+    `<text x="500" y="300" text-anchor="middle" class="cd" id="rCd"></text>`;
+}
+function tone(hz,d,type){if(muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const t0=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type=type||"square";o.frequency.value=hz;g.gain.setValueAtTime(.07,t0);g.gain.exponentialRampToValueAtTime(.001,t0+d);o.connect(g).connect(ac.destination);o.start(t0);o.stop(t0+d+.02)}catch(e){}}
+function confetti(){const box=$("wOv").querySelector(".md");for(let k=0;k<90;k++){const c=document.createElement("i");c.className="cf";c.style.cssText=`left:${Math.random()*100}%;background:${WCOL[k%6]};animation-delay:${Math.random()*.6}s;animation-duration:${1.6+Math.random()*1.4}s;transform:rotate(${Math.random()*360}deg)`;box.appendChild(c);setTimeout(()=>c.remove(),3800)}}
+function raceFrame(){
+  const W=wState(),rc=W.race;if(!rc||!raceSim)return;
+  const n=rc.names.length,el=(Date.now()-rc.at-CD_MS)/1000,sim=raceSim,last=Math.max(...sim.fin);
+  const cur=[];
+  for(let i=0;i<n;i++){
+    const f=simAt(i,el);cur.push(f);
+    const off=(i-(n-1)/2)*16,pt=trackAt(f,off),g=$("mb"+i);
+    if(g){g.setAttribute("transform",`translate(${pt[0].toFixed(1)},${pt[1].toFixed(1)})`);g.querySelector(".ball").setAttribute("transform",`rotate(${((f*trackLen*4.4)%360).toFixed(0)})`)}
+    const tr=$("tr"+i);if(tr)[...tr.children].forEach((c,k)=>{const q=trackAt(simAt(i,el-(k+1)*.06),off);c.setAttribute("cx",q[0].toFixed(1));c.setAttribute("cy",q[1].toFixed(1))});
+    const e=sim.ev.filter(e=>e.i===i&&e.t<=el&&el-e.t<1.1).pop(),pp=$("pop"+i);if(pp){pp.textContent=e?HZTXT[e.k]:"";pp.setAttribute("class","pop "+(e?e.k:""))}
+  }
+  const fin=sim.order.filter(i=>sim.fin[i]<=el),run=[...Array(n).keys()].filter(i=>!fin.includes(i)).sort((a,b)=>cur[b]-cur[a]),rank=fin.concat(run);
+  $("wOrd").innerHTML=rank.map((i,k)=>`<li class="${sim.fin[i]<=el?"":"tbd"}" style="--mc:${WCOL[i%6]}"><b>${ORD[k]}</b><i></i>${esc(rc.names[i])}${sim.fin[i]<=el?` <span>→ Team ${k+1}</span>`:""}</li>`).join("");
+  // countdown, then live commentary
+  const cd=$("rCd");
+  if(el<0){const c=Math.ceil(-el);cd.textContent=c;if(raceFx.cd!==c){raceFx.cd=c;tone(660,.15)}}
+  else if(el<.8){cd.textContent="GO!";if(raceFx.cd!==0){raceFx.cd=0;tone(1320,.35)}}
+  else cd.textContent="";
+  let say="";
+  if(el<0)say="Marbles on the line…";
+  else if(fin.length===n)say=`${rc.names[sim.order[0]]} gets 1st pick!`;
+  else if(fin.length)say=`${rc.names[sim.order[0]]} wins it!`;
+  else{
+    const e=sim.ev.filter(e=>e.t<=el&&el-e.t<1.6).pop(),L=leaderAt(el,n),L0=leaderAt(el-1.4,n);
+    if(el>1.5&&L!==L0)say=`${rc.names[L]} takes the lead!`;
+    else if(e)say=e.k==="boost"?`${rc.names[e.i]} hits the boost!`:e.k==="snow"?`${rc.names[e.i]} is stuck in a snow drift!`:e.k==="bumper"?`${rc.names[e.i]} bounces off a bumper!`:`The Grinch grabs ${rc.names[e.i]}!`;
+    else if(el>RACE_S-5)say="Final stretch!";
+    else say=`${rc.names[L]} leads`;
+  }
+  $("wRes").textContent=say;
+  if(fin.length&&!raceFx.conf){raceFx.conf=true;if(el-sim.fin[sim.order[0]]<2){confetti();jingle()}}
+  if(el>=last+.2){$("wSpin").hidden=true;return}
+  raceRAF=requestAnimationFrame(raceFrame);
+}
+function renderWheelUI(){
+  cancelAnimationFrame(raceRAF);const W=wState(),rc=W.race;
+  raceView();
+  if(rc){raceSim=simulate(rc.seed,rc.names.length);if(raceFx.seq!==W.seq)raceFx={cd:-1,conf:false,seq:W.seq};$("wSpin").hidden=true;raceFrame()}
+  else{raceSim=null;$("wSpin").hidden=false;$("wRes").textContent="Ready when you are";
+    const c=caps0();$("wOrd").innerHTML=c.map((x,i)=>`<li class="tbd" style="--mc:${WCOL[i%6]}"><b>${ORD[i]}</b><i></i>?</li>`).join("");
+    c.forEach((x,i)=>{const pt=trackAt(0,(i-(c.length-1)/2)*15),g=$("mb"+i);if(g)g.setAttribute("transform",`translate(${pt[0]},${pt[1]})`);const tr=$("tr"+i);if(tr)tr.setAttribute("opacity","0")})}
+}
+function openWheel(){if(mode==="watch")return;const W=wState();if(!S.wheel)S.wheel=W;S.wheel.open=true;save();$("wOv").hidden=false;renderWheelUI()}
+function closeWheel(){$("wOv").hidden=true;cancelAnimationFrame(raceRAF);if(mode!=="watch"&&S.wheel){S.wheel.open=false;save()}}
 function spin(){
-  if(mode==="watch")return;const W=wState();
-  if(W.spin&&Date.now()-W.spin.at<5200)return;
-  const pool=W.pool.length?W.pool:caps0().filter(c=>!W.order.includes(c));if(!pool.length)return;
-  const winner=Math.random()*pool.length|0,slot=W.order.length;
-  const order=W.order.concat(pool[winner]),rest=pool.filter((x,i)=>i!==winner);
-  // last captain left is placed automatically once the wheel lands
-  if(rest.length===1)order.push(rest[0]);
-  S.wheel={seq:(W.seq||0)+1,pool:rest.length===1?[]:rest,order,open:true,spin:{names:pool,winner,slot,jit:(Math.random()-.5)*.6,at:Date.now()}};
-  save();renderWheelUI(true);
-  const seq=S.wheel.seq;
-  setTimeout(()=>{if(!S.wheel||S.wheel.seq!==seq)return;S.wheel.order.forEach((c,i)=>{if(S.teams[i])S.teams[i].cap=c});save();render();renderWheelUI(false)},5150);
+  if(mode==="watch")return;const W=wState();if(W.race)return;
+  const names=caps0();if(names.length<2)return;
+  const a=new Uint32Array(1);crypto.getRandomValues(a);const seed=a[0],sim=simulate(seed,names.length);
+  S.wheel={seq:(W.seq||0)+1,order:sim.order.map(i=>names[i]),open:true,race:{names,seed,at:Date.now()}};
+  save();renderWheelUI();
+  const seq=S.wheel.seq;clearTimeout(raceDoneT);
+  raceDoneT=setTimeout(()=>{if(!S.wheel||S.wheel.seq!==seq)return;S.wheel.order.forEach((c,i)=>{if(S.teams[i])S.teams[i].cap=c});save();render()},CD_MS+Math.max(...sim.fin)*1000+300);
 }
 $("wheelB").onclick=openWheel;$("wClose").onclick=closeWheel;$("wSpin").onclick=spin;
-$("wRestart").onclick=()=>{if(mode==="watch")return;if(S.hist.some(x=>S.picks[x])){toast("Clear the board first: picks already made");return}S.teams.forEach(t=>t.cap="");render();S.wheel={seq:(wState().seq||0)+1,pool:caps0(),order:[],spin:null,open:true};save();renderWheelUI(false)};
-$("wApply").onclick=()=>{if(mode==="watch")return;const W=wState();
-  if(S.hist.some(x=>S.picks[x])){toast("Clear the board first: picks already made");return}
-  W.order.forEach((c,i)=>{if(S.teams[i])S.teams[i].cap=c});S.wheel.open=false;save();$("wOv").hidden=true;render();toast("Pick order set from the wheel")};
+$("wRestart").onclick=()=>{if(mode==="watch")return;if(S.hist.some(x=>S.picks[x])){toast("Clear the board first: picks already made");return}clearTimeout(raceDoneT);S.teams.forEach(t=>t.cap="");render();S.wheel={seq:(wState().seq||0)+1,order:[],race:null,open:true};save();renderWheelUI()};
+$("wApply").onclick=()=>{};
 $("wOv").addEventListener("click",e=>{if(e.target.id==="wOv")closeWheel()});
-function syncWheelWatch(){const W=S.wheel;if(!W){$("wOv").hidden=true;return}
-  if(W.open){const fresh=W.seq!==wSeqShown;wSeqShown=W.seq;$("wOv").hidden=false;renderWheelUI(fresh)}else $("wOv").hidden=true}
+function syncWheelWatch(){const W=S.wheel;if(!W){$("wOv").hidden=true;cancelAnimationFrame(raceRAF);return}
+  if(W.open){const fresh=W.seq!==wSeqShown;wSeqShown=W.seq;const was=$("wOv").hidden;$("wOv").hidden=false;if(fresh||was)renderWheelUI()}else{$("wOv").hidden=true;cancelAnimationFrame(raceRAF)}}
 
 /* live sharing without accounts: the host page signs each update with its private key and posts it to a public relay;
    viewers listen to the relay and only accept updates whose signature matches the public key below. */
